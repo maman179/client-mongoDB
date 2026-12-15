@@ -69,11 +69,6 @@ export default function CameraCard({ camera }) {
             <span>{camera.groupname || "-"}</span>
           </div>
         </div>
-
-        <div className="flex shrink-0 items-center gap-1 rounded-full bg-green-500/10 px-2 py-1 text-xs text-green-400">
-          <Wifi size={13} />
-          Live
-        </div>
       </div>
     </div>
   );

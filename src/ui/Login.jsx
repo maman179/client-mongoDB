@@ -27,17 +27,10 @@ export default function Login() {
       return;
     }
 
-    const API_URL = import.meta.env.VITE_API_URL;
-
-    if (!API_URL) {
-      setError("Alamat API belum dikonfigurasi.");
-      return;
-    }
-
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/api/auth/login`, {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         credentials: "include",
         headers: {

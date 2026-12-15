@@ -6,8 +6,6 @@ import "./index.css";
 import Login from "./ui/Login.jsx";
 import Dashboard from "./ui/Dashboard.jsx";
 
-const API_URL = import.meta.env.VITE_API_URL;
-
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -16,7 +14,7 @@ function App() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/auth/me`, {
+        const response = await fetch("/api/auth/me", {
           method: "GET",
           credentials: "include",
         });
@@ -50,7 +48,6 @@ function App() {
       <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
         <div className="text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-slate-700 border-t-blue-500" />
-
           <p className="text-sm text-slate-400">Memeriksa autentikasi...</p>
         </div>
       </div>
@@ -62,7 +59,7 @@ function App() {
     return <Login />;
   }
 
-  // MENGGUNAKAN DASHBOARD YANG SAMA
+  // DASHBOARD
   return <Dashboard user={user} />;
 }
 
