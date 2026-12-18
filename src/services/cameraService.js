@@ -24,3 +24,8 @@ export async function getMyCameras() {
 export async function getRecordings() {
   return apiRequest("/api/recordings");
 }
+
+// CEK STATUS STREAM MEDIAMTX
+export async function getStreamStatus(path) {
+  return apiRequest(`/api/stream/status?path=${encodeURIComponent(path)}`);
+}
